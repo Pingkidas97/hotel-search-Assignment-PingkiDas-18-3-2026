@@ -11,11 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('meal_plans', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->integer('price_per_night');
-            $table->timestamps();
+        Schema::table('discounts', function (Blueprint $table) {
+            $table->foreignId('rate_plan_id')->nullable()->constrained()->nullOnDelete();
         });
     }
 
@@ -24,6 +21,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('meal_plans');
+        Schema::table('discounts', function (Blueprint $table) {
+            $table->dropForeign(['rate_plan_id']);
+            $table->dropColumn('rate_plan_id');
+        });
     }
 };
